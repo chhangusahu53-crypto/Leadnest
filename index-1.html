@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadNest – Apne business ke liye sahi customers</title>
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--d:#0f172a;--m:#64748b;--b:#e2e8f0;--bg:#f8fafc}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,"Segoe UI",Arial,sans-serif}
+body{background:var(--bg);color:var(--d);line-height:1.5}
+a{color:var(--p);text-decoration:none;cursor:pointer}
+.hide{display:none!important}
+.btn{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:0;padding:11px 22px;border-radius:10px;font-weight:600;cursor:pointer;font-size:15px;transition:.2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px #4f46e540}
+.btn.o{background:#fff;color:var(--p);border:1.5px solid var(--p)}
+.btn.w{background:#fff;color:var(--p)}
+.btn.ow{background:transparent;border:1.5px solid #fff;color:#fff}
+.btn.s{padding:6px 12px;font-size:13px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:22px;background:linear-gradient(135deg,var(--p),var(--p2));-webkit-background-clip:text;color:transparent}
+.nav .r{display:flex;gap:10px;align-items:center}
+.hero{padding:90px 6% 80px;text-align:center;color:#fff;background:radial-gradient(circle at 20% 20%,#818cf8,transparent 40%),linear-gradient(135deg,#4338ca,#7c3aed)}
+.hero h1{font-size:clamp(30px,5vw,52px);max-width:800px;margin:0 auto 16px;line-height:1.15}
+.hero p{max-width:620px;margin:0 auto 28px;font-size:18px;opacity:.92}
+.hero .btn{margin:5px}
+.sec{padding:64px 6%;max-width:1150px;margin:auto}
+.sec h2{text-align:center;font-size:30px;margin-bottom:8px}
+.sec .sub{text-align:center;color:var(--m);margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:22px;box-shadow:0 2px 8px #0f172a08}
+.ic{width:46px;height:46px;border-radius:12px;background:#eef2ff;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.num{width:36px;height:36px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.card h3{margin-bottom:6px;font-size:17px}.card p{color:var(--m);font-size:14px}
+details{background:#fff;border:1px solid var(--b);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{color:var(--m);margin-top:8px;font-size:14px}
+.cta{background:var(--d);color:#fff;text-align:center;padding:56px 6%}
+.cta h2{margin-bottom:16px}
+footer{text-align:center;padding:22px;color:var(--m);font-size:13px}
+.form{max-width:430px;margin:50px auto;padding:0 16px}
+.form .card{padding:30px}.form h2{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--b);border-radius:9px;font-size:14px;background:#fff;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--p)}
+.form .btn{width:100%;margin-top:18px}
+.note{font-size:13px;color:var(--m);margin-top:14px;text-align:center}
+.app{display:flex;min-height:100vh}
+.side{width:240px;background:var(--d);color:#cbd5e1;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .logo{background:none;color:#fff;-webkit-text-fill-color:#fff;margin:0 8px 22px}
+.side a{display:block;color:#cbd5e1;padding:11px 14px;border-radius:9px;margin-bottom:4px;font-size:14px}
+.side a.on,.side a:hover{background:#1e293b;color:#fff}
+.who{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid #1e293b}
+.av{width:38px;height:38px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:700}
+main{flex:1;padding:28px 32px;min-width:0}
+main h1{font-size:24px;margin-bottom:4px}.hd{color:var(--m);margin-bottom:22px;font-size:14px}
+.stat{font-size:30px;font-weight:800}.sl{color:var(--m);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--b);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{background:#f1f5f9;text-align:left;font-size:12px;text-transform:uppercase;color:var(--m);padding:11px 14px}
+td{padding:12px 14px;border-top:1px solid var(--b);font-size:14px}
+.sc{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#dcfce7;color:#166534}
+td select{padding:5px;font-size:13px;width:auto}
+.bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.bar input,.bar select{width:auto;flex:1;min-width:150px}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--d);color:#fff;padding:12px 20px;border-radius:10px;z-index:99;opacity:0;transition:.3s}
+.toast.on{opacity:1}
+@media(max-width:800px){.app{flex-direction:column}.side{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;gap:4px}.who{display:none}.two{grid-template-columns:1fr}main{padding:18px}}
+</style></head><body>
+
+<div id="pub">
+<div class="nav"><div class="logo">🎯 LeadNest</div><div class="r"><a onclick="go('home')">Home</a><button class="btn o s" onclick="go('login')">Login</button><button class="btn s" onclick="go('signup')">Sign Up</button></div></div>
+
+<div id="home">
+<div class="hero"><h1>Apne business ke liye sahi customers, automatically</h1>
+<p>Business ka naam aur details daalo. LeadNest aapke field aur city ke hisab se matching customers ki list banata hai.</p>
+<button class="btn w" onclick="go('signup')">Free mein shuru karo</button><button class="btn ow" onclick="demo()">Demo dekhein</button></div>
+
+<div class="sec"><h2>Yeh kaise kaam karta hai?</h2><p class="sub">Sirf 3 aasan steps</p>
+<div class="grid"><div class="card"><div class="num">1</div><h3>Sign up karo</h3><p>Account banao aur apna business naam daalo.</p></div>
+<div class="card"><div class="num">2</div><h3>Details bharo</h3><p>Field, city, target customer aur budget batao.</p></div>
+<div class="card"><div class="num">3</div><h3>Customers pao</h3><p>Match score ke saath customers ki list mil jati hai.</p></div></div></div>
+
+<div class="sec" style="padding-top:0"><h2>Kyun LeadNest?</h2><p class="sub">Har field ke business ke liye</p>
+<div class="grid"><div class="card"><div class="ic">⚡</div><h3>Time bachta hai</h3><p>Customers khud dhundhne ki zaroorat nahi.</p></div>
+<div class="card"><div class="ic">🌍</div><h3>Kisi bhi field mein</h3><p>Food, fashion, education, IT, real estate aur aur bhi.</p></div>
+<div class="card"><div class="ic">📊</div><h3>Status tracking</h3><p>New se Deal Done tak har customer ko track karo.</p></div>
+<div class="card"><div class="ic">👤</div><h3>Apni profile</h3><p>Naam, city, state aur country ke saath profile banao.</p></div></div></div>
+
+<div class="sec" style="padding-top:0;max-width:760px"><h2>Aksar pooche jane wale sawal</h2><p class="sub">&nbsp;</p>
+<details><summary>Customers kahan se aate hain?</summary><p>Public business listings aur directories se, jaise Google Places. Is demo mein sample data hai.</p></details>
+<details><summary>Kya yeh free hai?</summary><p>Demo free hai. Asli plans baad mein add honge.</p></details>
+<details><summary>Mera data safe hai?</summary><p>Aapka data sirf aapke account mein rehta hai.</p></details></div>
+
+<div class="cta"><h2>Aaj hi apne customers dhundho</h2><button class="btn" onclick="go('signup')">Account banao</button></div>
+<footer>© 2026 LeadNest · Privacy Policy · Terms · Contact</footer></div>
+
+<div id="signup" class="form hide"><div class="card"><h2>Account banao</h2>
+<label>Pura naam</label><input id="s_name"><label>Email</label><input id="s_email" type="email"><label>Password</label><input id="s_pass" type="password">
+<button class="btn" onclick="signup()">Sign Up</button><p class="note">Account hai? <a onclick="go('login')">Login karo</a></p></div></div>
+
+<div id="login" class="form hide"><div class="card"><h2>Wapas swagat hai</h2>
+<label>Email</label><input id="l_email" type="email"><label>Password</label><input id="l_pass" type="password">
+<button class="btn" onclick="login()">Login</button><p class="note">Naye ho? <a onclick="go('signup')">Sign Up</a> · <a onclick="demo()">Demo</a></p></div></div>
+</div>
+
+<div id="app" class="app hide">
+<div class="side"><div class="logo">🎯 LeadNest</div>
+<a data-p="dash">📊 Dashboard</a><a data-p="biz">🏢 My Business</a><a data-p="cust">👥 Customers</a><a data-p="prof">👤 Profile</a><a onclick="logout()">🚪 Logout</a>
+<div class="who"><div class="av" id="av">U</div><div><div id="wn" style="color:#fff;font-size:14px"></div><div id="we" style="font-size:12px"></div></div></div></div>
+<main>
+<div id="p_dash"><h1>Dashboard</h1><p class="hd" id="dsub"></p><div class="grid" id="stats"></div></div>
+<div id="p_biz" class="hide"><h1>My Business</h1><p class="hd">Details save karte hi customers ki nayi list banegi.</p><div class="card" style="max-width:720px"><div class="two">
+<div><label>Business ka naam</label><input id="b_name"></div>
+<div><label>Field</label><select id="b_field"><option>Food / Bakery</option><option>Fashion</option><option>Education</option><option>IT Services</option><option>Real Estate</option><option>Health</option><option>Other</option></select></div>
+<div><label>City / Service area</label><input id="b_city"></div><div><label>Budget (₹)</label><input id="b_budget"></div></div>
+<label>Target customer</label><input id="b_target" placeholder="jaise: offices, event planners">
+<label>Business description</label><textarea id="b_desc" rows="3"></textarea>
+<button class="btn" style="margin-top:16px" onclick="saveBiz()">Save karke customers dhundho</button></div></div>
+<div id="p_cust" class="hide"><h1>Customers</h1><p class="hd">Match score ke hisab se sorted list.</p>
+<div class="bar"><input id="q" placeholder="Search naam ya city..." oninput="rc()"><select id="fs" onchange="rc()"><option value="">Sab status</option></select><button class="btn o s" onclick="csv()">⬇ CSV export</button></div>
+<div class="tw" id="ct"></div></div>
+<div id="p_prof" class="hide"><h1>Profile</h1><p class="hd">Apni jaankari yahan add karo.</p><div class="card" style="max-width:720px"><div class="two">
+<div><label>Pura naam</label><input id="p_name"></div><div><label>Email</label><input id="p_email"></div>
+<div><label>Phone</label><input id="p_phone"></div><div><label>Address</label><input id="p_addr"></div>
+<div><label>City</label><input id="p_city"></div><div><label>State / Rajya</label><input id="p_state"></div>
+<div><label>Country</label><input id="p_country"></div><div><label>Language</label><input id="p_lang"></div></div>
+<button class="btn" style="margin-top:16px" onclick="saveProf()">Save profile</button></div></div>
+</main></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=i=>document.getElementById(i),K='leadnest_v1',ST=['New','Saved','Contacted','Interested','Deal Done','Rejected'];
+let D=JSON.parse(localStorage.getItem(K)||'{"users":[],"cur":null}');
+const sv=()=>localStorage.setItem(K,JSON.stringify(D)),cur=()=>D.users.find(u=>u.email===D.cur);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2400)}
+function go(v){['home','signup','login'].forEach(x=>$(x).classList.toggle('hide',x!==v));$('pub').classList.remove('hide');$('app').classList.add('hide');scrollTo(0,0)}
+function signup(){const e=$('s_email').value.trim(),p=$('s_pass').value;if(!e||!p)return toast('Email aur password daalo');
+if(D.users.find(u=>u.email===e))return toast('Yeh email pehle se hai');
+D.users.push({email:e,pass:p,prof:{name:$('s_name').value,email:e},biz:{},leads:[]});D.cur=e;sv();enter();toast('Account ban gaya 🎉')}
+function login(){const u=D.users.find(u=>u.email===$('l_email').value.trim()&&u.pass===$('l_pass').value);if(!u)return toast('Galat email ya password');D.cur=u.email;sv();enter()}
+function logout(){D.cur=null;sv();go('home')}
+function demo(){let u=D.users.find(u=>u.email==='demo@leadnest.com');if(!u){const b={name:'Sweet Cakes Bakery',field:'Food / Bakery',city:'Pune',target:'Offices, event planners',budget:'50000',desc:'Custom cakes'};
+u={email:'demo@leadnest.com',pass:'demo',prof:{name:'Demo User',email:'demo@leadnest.com',city:'Pune',state:'Maharashtra',country:'India'},biz:b,leads:gen(b)};D.users.push(u)}D.cur=u.email;sv();enter()}
+function enter(){$('pub').classList.add('hide');$('app').classList.remove('hide');const u=cur();$('wn').textContent=u.prof.name||'User';$('we').textContent=u.email;$('av').textContent=(u.prof.name||u.email)[0].toUpperCase();fill();pg('dash')}
+document.querySelectorAll('.side a[data-p]').forEach(a=>a.onclick=()=>pg(a.dataset.p));
+function pg(p){['dash','biz','cust','prof'].forEach(x=>$('p_'+x).classList.toggle('hide',x!==p));document.querySelectorAll('.side a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));if(p==='dash')stats();if(p==='cust')rc()}
+const BF=[['b_name','name'],['b_field','field'],['b_city','city'],['b_budget','budget'],['b_target','target'],['b_desc','desc']],PF=[['p_name','name'],['p_email','email'],['p_phone','phone'],['p_addr','addr'],['p_city','city'],['p_state','state'],['p_country','country'],['p_lang','lang']];
+function fill(){const u=cur();BF.forEach(([i,k])=>$(i).value=u.biz[k]||(k==='field'?'Other':''));PF.forEach(([i,k])=>$(i).value=u.prof[k]||'')}
+function saveProf(){const u=cur();PF.forEach(([i,k])=>u.prof[k]=$(i).value);sv();$('wn').textContent=u.prof.name||'User';toast('Profile save ho gayi ✓')}
+function saveBiz(){const u=cur();BF.forEach(([i,k])=>u.biz[k]=$(i).value);if(!u.biz.name||!u.biz.city)return toast('Naam aur city zaroori hain');u.leads=gen(u.biz);sv();toast(u.leads.length+' customers mile ✓');pg('cust')}
+function gen(b){const T={'Food / Bakery':['Cafe','Event Planner','Hotel','Office Canteen','Wedding Hall'],'Fashion':['Boutique','Retail Store','Stylist','Online Seller'],'Education':['School','Coaching Centre','College','Parent Group'],'IT Services':['Startup','Retailer','Clinic','Trading Firm'],'Real Estate':['Family','Investor','Builder','Company HR'],'Health':['Gym','Corporate Office','School','Senior Club'],'Other':['Local Shop','Company','Community Group']}[b.field]||['Company'];
+const N=['Alpha','Prime','Royal','Sunrise','Metro','Green'],S=['Google Places','Business Directory','Company Website'];
+return Array.from({length:12},(_,i)=>({id:i,name:T[i%T.length]+' '+N[i%6]+' '+(i+1),type:T[i%T.length],city:b.city,country:'India',source:S[i%3],score:Math.max(55,98-i*3-(i%4)),status:'New'}))}
+function stats(){const L=cur().leads||[];$('dsub').textContent='Namaste '+(cur().prof.name||'')+' · '+(cur().biz.name||'business details bharo');
+const c=s=>L.filter(l=>l.status===s).length;$('stats').innerHTML=`<div class="card"><div class="sl">Kul customers</div><div class="stat">${L.length}</div></div>`+ST.map(s=>`<div class="card"><div class="sl">${s}</div><div class="stat">${c(s)}</div></div>`).join('')}
+$('fs').innerHTML+=ST.map(s=>`<option>${s}</option>`).join('');
+function rc(){const u=cur(),q=$('q').value.toLowerCase(),f=$('fs').value;if(!u.leads.length){$('ct').innerHTML='<p style="padding:24px;color:#64748b">Pehle "My Business" mein details bharo.</p>';return}
+const L=u.leads.filter(l=>(!f||l.status===f)&&(l.name+l.city+l.type).toLowerCase().includes(q));
+$('ct').innerHTML='<table><tr><th>Naam</th><th>Type</th><th>City</th><th>Country</th><th>Source</th><th>Match</th><th>Status</th></tr>'+L.map(l=>`<tr><td><b>${l.name}</b></td><td>${l.type}</td><td>${l.city}</td><td>${l.country}</td><td>${l.source}</td><td><span class="sc">${l.score}%</span></td><td><select onchange="ss(${l.id},this.value)">${ST.map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+'</table>'}
+function ss(id,v){cur().leads.find(l=>l.id===id).status=v;sv();toast('Status: '+v)}
+function csv(){const L=cur().leads;if(!L.length)return toast('Koi data nahi');const r=[['Name','Type','City','Country','Source','Score','Status'],...L.map(l=>[l.name,l.type,l.city,l.country,l.source,l.score,l.status])].map(x=>x.map(v=>'"'+v+'"').join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r],{type:'text/csv'}));a.download='customers.csv';a.click()}
+if(D.cur&&cur())enter();else go('home');
+</script></body></html>
